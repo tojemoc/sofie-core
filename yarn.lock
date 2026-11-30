@@ -10646,7 +10646,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*, @types/node@npm:>=13.7.0, @types/node@npm:>=18":
+"@types/node@npm:*, @types/node@npm:>=13.7.0, @types/node@npm:>=18, @types/node@npm:^26.0.0":
   version: 26.6.6
   resolution: "@types/node@npm:26.6.6"
   dependencies:
@@ -10675,15 +10675,6 @@ __metadata:
   dependencies:
     undici-types: "npm:~6.21.0"
   checksum: 10/cb060ea17ef9f1fc9d47cfb00098175b25fc6f6bae3c08a89ec7ba1be3353445ccf8af62d88c591e6413c09713f7705a71684a27ef01d2bccac4be96b00cacac
-  languageName: node
-  linkType: hard
-
-"@types/node@npm:^22.20.1":
-  version: 22.20.5
-  resolution: "@types/node@npm:22.20.5"
-  dependencies:
-    undici-types: "npm:~6.21.0"
-  checksum: 10/a223a73e00e948b751b00144523674ecc73e7a3f14f48a0f3a6fca40745ff548a8b0ff5baca090d45ae8b61481cc56c1158db4df312970baeb6fc1b81fc511a1
   languageName: node
   linkType: hard
 
@@ -12427,7 +12418,7 @@ asn1@evs-broadcast/node-asn1:
     "@types/debug": "npm:^4.1.13"
     "@types/ejson": "npm:^2.2.2"
     "@types/jest": "npm:^30.0.0"
-    "@types/node": "npm:^22.20.1"
+    "@types/node": "npm:^26.0.0"
     "@types/object-path": "npm:^0.11.4"
     "@types/underscore": "npm:^1.13.0"
     babel-jest: "npm:^30.4.1"
