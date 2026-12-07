@@ -95,7 +95,11 @@ body.prompter-scrollbar {
 		text-align: center;
 		letter-spacing: 0.1em;
 		font-size: 63%;
-		height: 12.2vh;
+		min-height: 12.2vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow-wrap: break-word;
 	}
 	.overlay-fix {
 		pointer-events: none;
