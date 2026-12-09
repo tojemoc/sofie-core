@@ -1,4 +1,3 @@
-import { AppsV1Api, KubeConfig, PatchUtils } from '@kubernetes/client-node'
 import * as fs from 'node:fs/promises'
 import type { SomeLogger } from './types.js'
 
@@ -19,23 +18,22 @@ export class KubernetesRestarter {
 	static canUseK8sRestarter(): boolean {
 		return KubernetesRestarter.k8sConfig.runs_on_k8s
 	}
-	private readonly k8sApi: AppsV1Api
 	private readonly deploymentName: string
 	constructor(
 		private readonly logger: SomeLogger,
 		defaultDeploymentName: string
 	) {
-		const kc = new KubeConfig()
-		kc.loadFromDefault()
-
-		this.k8sApi = kc.makeApiClient(AppsV1Api)
-
 		this.deploymentName = process.env.DEPLOYMENT_NAME || defaultDeploymentName
 		if (!this.deploymentName) throw new Error('Deployment name is empty string, cannot restart')
 	}
 	async restartKube(): Promise<boolean> {
 		this.logger.info(`Attempting to restart Kubernetes deployment: ${this.deploymentName}`)
 		try {
+			const { AppsV1Api, KubeConfig, PatchStrategy, setHeaderOptions } = await import('@kubernetes/client-node')
+			const kc = new KubeConfig()
+			kc.loadFromDefault()
+			const k8sApi = kc.makeApiClient(AppsV1Api)
+
 			const patch = {
 				spec: {
 					template: {
@@ -49,21 +47,16 @@ export class KubernetesRestarter {
 			}
 			const namespace = await KubernetesRestarter.getNamespace()
 
-			const options = { headers: { 'Content-type': PatchUtils.PATCH_FORMAT_STRATEGIC_MERGE_PATCH } }
-			const res = await this.k8sApi.patchNamespacedDeployment(
-				this.deploymentName,
-				namespace,
-				patch,
-				undefined,
-				undefined,
-				undefined,
-				undefined,
-				undefined,
-				options
+			const res = await k8sApi.patchNamespacedDeploymentWithHttpInfo(
+				{
+					name: this.deploymentName,
+					namespace,
+					body: patch,
+				},
+				setHeaderOptions('Content-Type', PatchStrategy.StrategicMergePatch)
 			)
 			this.logger.info(`Successfully restarted deployment ${this.deploymentName}`)
-			const resStatus = res.response.statusCode
-			return resStatus !== undefined && resStatus >= 200 && resStatus < 300
+			return res.httpStatusCode >= 200 && res.httpStatusCode < 300
 		} catch (err: any) {
 			this.logger.error(`Full error: ${JSON.stringify(err, null, 2)}`)
 			throw err
