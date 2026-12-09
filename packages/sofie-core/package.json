@@ -30,7 +30,7 @@
 		"@koa/cors": "^5.0.0",
 		"@koa/router": "^15.7.0",
 		"@mos-connection/helper": "^5.0.0",
-		"@slack/webhook": "^7.2.0",
+		"@slack/webhook": "^8.0.0",
 		"@sofie-automation/blueprints-integration": "26.9.2",
 		"@sofie-automation/corelib": "26.9.2",
 		"@sofie-automation/job-worker": "26.9.2",

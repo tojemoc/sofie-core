@@ -35,7 +35,7 @@
 		"/LICENSE"
 	],
 	"dependencies": {
-		"@slack/webhook": "^7.2.0",
+		"@slack/webhook": "^8.0.0",
 		"@sofie-automation/blueprints-integration": "26.9.2",
 		"@sofie-automation/corelib": "26.9.2",
 		"@sofie-automation/shared-lib": "26.9.2",
