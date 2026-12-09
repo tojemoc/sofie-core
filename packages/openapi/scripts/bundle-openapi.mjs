@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 
 import $RefParser from '@apidevtools/json-schema-ref-parser'
-import yaml from 'js-yaml'
+import { dump } from 'js-yaml'
 
 const ROOT_FILE = './api/actions.yaml'
 const OUTPUT_FILE = './src/generated/openapi.yaml'
@@ -24,7 +24,7 @@ async function main() {
 
 	fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true })
 
-	const yamlContent = BANNER + yaml.dump(resolved, { noRefs: true, lineWidth: 120 })
+	const yamlContent = BANNER + dump(resolved, { noRefs: true, lineWidth: 120 })
 	fs.writeFileSync(OUTPUT_FILE, yamlContent, 'utf-8')
 
 	console.log(`Fully resolved OpenAPI schema written to: ${OUTPUT_FILE}`)
