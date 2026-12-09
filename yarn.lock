@@ -8883,7 +8883,7 @@ __metadata:
     fast-clone: "npm:^1.5.13"
     i18next: "npm:^26.3.6"
     influx: "npm:^5.12.0"
-    nanoid: "npm:^3.3.16"
+    nanoid: "npm:^6.0.0"
     object-path: "npm:^0.11.8"
     prom-client: "npm:^15.1.3"
     tslib: "npm:^2.8.1"
@@ -9041,7 +9041,7 @@ __metadata:
     moment: "npm:^2.30.1"
     mongodb: "npm:^7.1.1"
     mongodb-memory-server: "npm:^10.1.4"
-    nanoid: "npm:^3.3.16"
+    nanoid: "npm:^6.0.0"
     ntp-client: "npm:^0.5.3"
     object-path: "npm:^0.11.8"
     p-lazy: "npm:^3.1.0"
@@ -24789,6 +24789,15 @@ asn1@evs-broadcast/node-asn1:
   bin:
     nanoid: bin/nanoid.cjs
   checksum: 10/b19641487fc25325189175226a4b9fcc8da39989c6a39fd35921802158d6b1725d59d8454a4e30643d2bb4837382cac11ee129417282678a67f8394b31c228d9
+  languageName: node
+  linkType: hard
+
+"nanoid@npm:^6.0.0":
+  version: 6.0.2
+  resolution: "nanoid@npm:6.0.2"
+  bin:
+    nanoid: bin/nanoid.js
+  checksum: 10/c555e99171c0988195d71ba22a7acd96f18c767b4a1db5c2a3d75ebf9c302a269fcda3c22e2d6022f3e5a345dcf7188a36f88c6d5fffc2828c68a1b7f9996daf
   languageName: node
   linkType: hard
 
