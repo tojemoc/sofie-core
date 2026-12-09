@@ -158,7 +158,7 @@ jobs:
         run: |
           yarn workspaces focus --production @sofie-automation/sofie-core
       - name: Setup Blacksmith Builder
-        uses: useblacksmith/setup-docker-builder@v1
+        uses: useblacksmith/setup-docker-builder@v2
 
       # Check how the image should be built and pushed
       - name: Determine if images should be published to DockerHub
@@ -302,7 +302,7 @@ jobs:
           yarn run pinst --disable
           yarn workspaces focus ${{ matrix.gateway-name }} --production
       - name: Setup Blacksmith Builder
-        uses: useblacksmith/setup-docker-builder@v1
+        uses: useblacksmith/setup-docker-builder@v2
 
       # Check how the image should be built and pushed
       - name: Determine if images should be published to DockerHub
