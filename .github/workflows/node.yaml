@@ -1,9 +1,12 @@
 name: Node CI
 
 on:
+  # Pushes to branches with an open PR are already covered by the pull_request
+  # trigger; running both fired the full suite twice per commit (~40% of spend).
   push:
     branches:
-      - "**"
+      - main
+      - release**
     tags:
       - "v**"
   pull_request:
@@ -11,6 +14,12 @@ on:
 
 permissions:
   contents: read
+
+# Cancel superseded runs on the same ref (except main/tags, which should complete).
+# Main/tag runs get a run-unique group key: they must never cancel OR queue behind each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   lint:
@@ -44,6 +53,23 @@ jobs:
       - name: Run typecheck and linter
         run: |
           yarn lint
+        env:
+          CI: true
+      # Folded-in lightweight checks: the install+build above is the expensive
+      # part, these add seconds here but cost a whole job each when separate
+      - name: Check for multiple library versions
+        run: |
+          yarn validate:versions
+        env:
+          CI: true
+      - name: Build docs (docusaurus)
+        run: |
+          yarn workspace sofie-documentation docs:build
+        env:
+          CI: true
+      - name: Build docs (typedoc)
+        run: |
+          yarn docs:typedoc
         env:
           CI: true
 
@@ -379,56 +405,20 @@ jobs:
           labels: ${{ steps.dockerhub-tag.outputs.labels }}
           tags: "${{ steps.dockerhub-tag.outputs.tags }}"
 
-  test-packages:
-    name: Test Package ${{ matrix.package-name }} (Node ${{ matrix.node-version }})
+  test-package-job-worker:
+    # Split out: its test suite is heavier than all others combined
+    name: Test Package job-worker (Node 22.x)
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
-
-    strategy:
-      fail-fast: false
-      matrix:
-        package-name:
-          - blueprints-integration
-          - server-core-integration
-          - shared-lib
-          # - live-status-gateway-api # no tests yet
-          - openapi
-        node-version: [22.x]
-        include:
-          # include additional configs, to run certain packages only for a certain version of node
-          - node-version: 22.x
-            package-name: corelib
-            send-coverage: true
-          - node-version: 22.x
-            package-name: job-worker
-            send-coverage: true
-          # No tests for some gateways yet
-          # - node-version: 22.x
-          #   package-name: playout-gateway
-          #   send-coverage: true
-          - node-version: 22.x
-            package-name: mos-gateway
-            send-coverage: true
-          - node-version: 22.x
-            package-name: live-status-gateway
-            send-coverage: true
-          - node-version: 22.x
-            package-name: webui
-            send-coverage: true
-            tsconfig-name: tsconfig.json
-          # manual meteor-lib as it only needs a couple of versions
-          - node-version: 22.x
-            package-name: meteor-lib
-            send-coverage: true
 
     steps:
       - uses: useblacksmith/checkout@v1
         with:
           persist-credentials: false
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Use Node.js 22.x
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 22.x
       - name: restore node_modules
         uses: actions/cache@v6
         with:
@@ -443,27 +433,78 @@ jobs:
           yarn config set cacheFolder /home/runner/test-packages-cache
           yarn install
 
-          if [ "${{ matrix.package-name }}" = "openapi" ]; then
-            yarn workspace @sofie-automation/openapi run build
-          else
-            yarn build:single packages/${{ matrix.package-name }}/${{ matrix.tsconfig-name || 'tsconfig.build.json' }}
-          fi
+          yarn build:single packages/job-worker/tsconfig.build.json
         env:
           CI: true
       - name: Run tests
         run: |
-          cd packages/${{ matrix.package-name }}
+          cd packages/job-worker
           yarn unit
         env:
           CI: true
       - name: Send coverage
-        if: (matrix.node-version == '22.x' || matrix.send-coverage == true) && (((github.event_name == 'pull_request') && (!startsWith(github.head_ref, 'release'))) || ((github.event_name == 'push') && (!startsWith(github.ref_name, 'release'))))
+        if: ((github.event_name == 'pull_request') && (!startsWith(github.head_ref, 'release'))) || ((github.event_name == 'push') && (!startsWith(github.ref_name, 'release')))
         uses: codecov/codecov-action@v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-  asyncapi-generation:
-    name: AsyncAPI Generation
+  test-packages:
+    # One install+build covers all packages; the test suites themselves are
+    # seconds each, so running them as separate jobs paid the install tax 11x
+    name: Test Packages (Node 22.x)
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    timeout-minutes: 15
+
+    steps:
+      - uses: useblacksmith/checkout@v1
+        with:
+          persist-credentials: false
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - name: restore node_modules
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules
+            packages/*/node_modules
+          key: ${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+      - name: Prepare Environment
+        run: |
+          corepack enable
+
+          yarn config set cacheFolder /home/runner/test-packages-cache
+          yarn install
+
+          yarn build:all
+        env:
+          CI: true
+      - name: Run tests
+        run: |
+          failed=""
+          for pkg in blueprints-integration server-core-integration shared-lib openapi corelib mos-gateway live-status-gateway webui meteor-lib; do
+            echo "::group::Tests: $pkg"
+            if ! (cd "packages/$pkg" && yarn unit); then
+              failed="$failed $pkg"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::Tests failed in:$failed"
+            exit 1
+          fi
+        env:
+          CI: true
+      - name: Send coverage
+        if: ((github.event_name == 'pull_request') && (!startsWith(github.head_ref, 'release'))) || ((github.event_name == 'push') && (!startsWith(github.ref_name, 'release')))
+        uses: codecov/codecov-action@v7
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  api-generation:
+    # Merged: AsyncAPI + OpenAPI generation shared one yarn install each before
+    name: API Generation
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
     steps:
@@ -481,32 +522,13 @@ jobs:
           yarn install
         env:
           CI: true
-      - name: Run generator
+      - name: Run AsyncAPI generator
         run: |
           cd packages/live-status-gateway-api
 
           yarn gendocs
 
           yarn generate-schema-types
-        env:
-          CI: true
-  openapi-generation:
-    name: OpenAPI Generation
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
-    steps:
-      - uses: useblacksmith/checkout@v1
-        with:
-          persist-credentials: false
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: ".node-version"
-      - name: Prepare Environment
-        run: |
-          corepack enable
-
-          yarn install
         env:
           CI: true
       - name: Build OpenAPI client library
@@ -520,80 +542,5 @@ jobs:
           cd packages/openapi
           yarn gendocs
           yarn genserver
-        env:
-          CI: true
-
-  build-docs:
-    name: Build Docs
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
-
-    # This is just to ensure the docs build, another job performs the build & publish
-    steps:
-      - uses: useblacksmith/checkout@v1
-        with:
-          persist-credentials: false
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: ".node-version"
-      - name: restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: |
-            node_modules
-            packages/*/node_modules
-          key: ${{ runner.os }}-${{ hashFiles('yarn.lock') }}
-      - name: Prepare Environment
-        run: |
-          corepack enable
-
-          yarn config set cacheFolder /home/runner/publish-docs-cache
-          yarn install
-          yarn build:all
-        env:
-          CI: true
-      - name: Run docusaurus
-        run: |
-          yarn workspace sofie-documentation docs:build
-        env:
-          CI: true
-      - name: Run typedoc
-        run: |
-          yarn docs:typedoc
-          cp docs packages/documentation/build/typedoc -R
-        env:
-          CI: true
-
-  check-for-multiple-library-versions:
-    name: Check for multiple library versions
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
-    steps:
-      - uses: useblacksmith/checkout@v1
-        with:
-          persist-credentials: false
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: ".node-version"
-      - name: restore node_modules
-        uses: actions/cache@v6
-        with:
-          path: |
-            node_modules
-            packages/*/node_modules
-          key: ${{ runner.os }}-${{ hashFiles('yarn.lock') }}
-      - name: Prepare Environment
-        run: |
-          corepack enable
-
-          yarn config set cacheFolder /home/runner/check-for-multiple-library-versions-cache
-          yarn install
-        env:
-          CI: true
-      - name: Run check
-        run: |
-          yarn validate:versions
         env:
           CI: true
