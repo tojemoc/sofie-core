@@ -8720,24 +8720,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@slack/types@npm:^2.20.1":
-  version: 2.20.1
-  resolution: "@slack/types@npm:2.20.1"
-  checksum: 10/5d13017df8c8468f34e4d24579a26f5ada934a6b7139e88d894c7d1d14f47da826a20c08e2537c6ab74d7624a4b193dc2b34458bae6466173fad1fd5c053b6f6
+"@slack/logger@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "@slack/logger@npm:5.0.0"
+  dependencies:
+    "@types/node": "npm:>=20"
+  checksum: 10/1205051e827a048e12467c3c78a3f93880522dcc92450c25bb12771dc17f72831daae0cff98778919c9b5b3d41ec884de9a968681d6ea0cdc9ab02785adc09c4
   languageName: node
   linkType: hard
 
-"@slack/webhook@npm:^7.2.0":
-  version: 7.2.0
-  resolution: "@slack/webhook@npm:7.2.0"
+"@slack/types@npm:^3.3.1":
+  version: 3.3.1
+  resolution: "@slack/types@npm:3.3.1"
+  checksum: 10/0b070b113107b09c143ab5e73568d7aa4f17e23a0c7c8e87bd13444ee32f6d1cd69aeed436b60ac97cce7570733c9110dfd43568d37db1f5948c2a0c3d46b5f2
+  languageName: node
+  linkType: hard
+
+"@slack/webhook@npm:^8.0.0":
+  version: 8.1.0
+  resolution: "@slack/webhook@npm:8.1.0"
   dependencies:
-    "@slack/types": "npm:^2.20.1"
-    "@types/node": "npm:>=18"
-    "@types/retry": "npm:0.12.0"
-    axios: "npm:^1.16.0"
+    "@slack/logger": "npm:^5.0.0"
+    "@slack/types": "npm:^3.3.1"
+    "@types/node": "npm:>=20"
+    "@types/retry": "npm:0.12.5"
     p-retry: "npm:^4.6.2"
     retry: "npm:^0.13.1"
-  checksum: 10/daca1fe5235a945628a7fa7f4230ca81a230e01e1953d38c53eb802b7a096593cd7598404d7949432567cc6916f91f7717135e2810fea1ace28c8ecb6646d3cb
+  checksum: 10/694f11f109019cb0765dfa8f8a05c631181feead63929208e6e0fc9bb57b7084a52c9c3d0a1b6bc58236a2d22ada47e5e7754a2845891dc02625763edf7d1708
   languageName: node
   linkType: hard
 
@@ -8889,7 +8898,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sofie-automation/job-worker@workspace:packages/job-worker"
   dependencies:
-    "@slack/webhook": "npm:^7.2.0"
+    "@slack/webhook": "npm:^8.0.0"
     "@sofie-automation/blueprints-integration": "npm:26.9.2"
     "@sofie-automation/corelib": "npm:26.9.2"
     "@sofie-automation/shared-lib": "npm:26.9.2"
@@ -8998,7 +9007,7 @@ __metadata:
     "@koa/router": "npm:^15.7.0"
     "@mos-connection/helper": "npm:^5.0.0"
     "@shopify/jest-koa-mocks": "npm:^5.3.1"
-    "@slack/webhook": "npm:^7.2.0"
+    "@slack/webhook": "npm:^8.0.0"
     "@sofie-automation/blueprints-integration": "npm:26.9.2"
     "@sofie-automation/corelib": "npm:26.9.2"
     "@sofie-automation/job-worker": "npm:26.9.2"
@@ -10862,12 +10871,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*, @types/node@npm:>=13.7.0, @types/node@npm:>=18":
+"@types/node@npm:*, @types/node@npm:>=13.7.0":
   version: 26.6.6
   resolution: "@types/node@npm:26.6.6"
   dependencies:
     undici-types: "npm:~8.9.0"
   checksum: 10/07c6c6fc1f5cc89c700ac9ebcebd42b000fef234bf0b80e9461a8f077105f15faf16df95b83745e0c0e37338d1fbc28cb402ef27b5787fd7a57b492c926ff7ae
+  languageName: node
+  linkType: hard
+
+"@types/node@npm:>=20":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
+  dependencies:
+    undici-types: "npm:~8.9.0"
+  checksum: 10/684887f6f6d1fec32605d9707a11614ededc482b270708d7da0aad6ef2a8641d3aad52c060178450373f88d770743cd43f0d43f9d977da6813b020639e800f58
   languageName: node
   linkType: hard
 
@@ -11048,6 +11066,13 @@ __metadata:
   version: 0.12.2
   resolution: "@types/retry@npm:0.12.2"
   checksum: 10/e5675035717b39ce4f42f339657cae9637cf0c0051cf54314a6a2c44d38d91f6544be9ddc0280587789b6afd056be5d99dbe3e9f4df68c286c36321579b1bf4a
+  languageName: node
+  linkType: hard
+
+"@types/retry@npm:0.12.5":
+  version: 0.12.5
+  resolution: "@types/retry@npm:0.12.5"
+  checksum: 10/3fb6bf91835ca0eb2987567d6977585235a7567f8aeb38b34a8bb7bbee57ac050ed6f04b9998cda29701b8c893f5dfe315869bc54ac17e536c9235637fe351a2
   languageName: node
   linkType: hard
 
@@ -12691,18 +12716,6 @@ asn1@evs-broadcast/node-asn1:
   version: 1.13.2
   resolution: "aws4@npm:1.13.2"
   checksum: 10/290b9f84facbad013747725bfd8b4c42d0b3b04b5620d8418f0219832ef95a7dc597a4af7b1589ae7fce18bacde96f40911c3cda36199dd04d9f8e01f72fa50a
-  languageName: node
-  linkType: hard
-
-"axios@npm:^1.16.0":
-  version: 1.18.1
-  resolution: "axios@npm:1.18.1"
-  dependencies:
-    follow-redirects: "npm:^1.16.0"
-    form-data: "npm:^4.0.5"
-    https-proxy-agent: "npm:^5.0.1"
-    proxy-from-env: "npm:^2.1.0"
-  checksum: 10/c4cdced3ee0a9bf7dcae189fbc74a124aa079d4f04dbd995e602d39c1419476e8d021f87ee39ac8d8398e5a55e6d0b986238b3645f0d9177ac80de87c2a73f18
   languageName: node
   linkType: hard
 
@@ -18261,7 +18274,7 @@ asn1@evs-broadcast/node-asn1:
   languageName: node
   linkType: hard
 
-"form-data@npm:^4.0.5, form-data@npm:^4.0.6":
+"form-data@npm:^4.0.6":
   version: 4.0.6
   resolution: "form-data@npm:4.0.6"
   dependencies:
