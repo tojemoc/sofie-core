@@ -41,7 +41,7 @@
 		"deepmerge": "^4.3.1",
 		"ejson": "^2.2.3",
 		"elastic-apm-node": "^4.18.0",
-		"i18next": "^26.3.6",
+		"i18next": "^27.0.0",
 		"indexof": "0.0.1",
 		"koa": "^3.2.1",
 		"koa-bodyparser": "^4.4.1",

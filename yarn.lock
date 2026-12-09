@@ -8872,7 +8872,7 @@ __metadata:
     "@sofie-automation/shared-lib": "npm:26.9.2"
     ejson: "npm:^2.2.3"
     fast-clone: "npm:^1.5.13"
-    i18next: "npm:^26.3.6"
+    i18next: "npm:^27.0.0"
     influx: "npm:^5.12.0"
     nanoid: "npm:^3.3.16"
     object-path: "npm:^0.11.8"
@@ -8942,7 +8942,7 @@ __metadata:
     type-fest: "npm:^4.41.0"
     underscore: "npm:^1.13.8"
   peerDependencies:
-    i18next: ^26.0.4
+    i18next: ^26.0.4 || ^27.0.0
     mongodb: ^7.1.1
   languageName: unknown
   linkType: soft
@@ -9020,7 +9020,7 @@ __metadata:
     elastic-apm-node: "npm:^4.18.0"
     fast-clone: "npm:^1.5.13"
     glob: "npm:^15.0.0"
-    i18next: "npm:^26.3.6"
+    i18next: "npm:^27.0.0"
     i18next-cli: "npm:^1.66.2"
     i18next-conv: "npm:^17.0.0"
     indexof: "npm:0.0.1"
@@ -9095,7 +9095,7 @@ __metadata:
     deep-extend: "npm:0.6.0"
     ejson: "npm:^2.2.3"
     globals: "npm:^17.7.0"
-    i18next: "npm:^26.3.6"
+    i18next: "npm:^27.0.0"
     i18next-browser-languagedetector: "npm:^8.2.1"
     i18next-http-backend: "npm:^3.0.6"
     immutability-helper: "npm:^3.1.1"
@@ -19833,7 +19833,7 @@ asn1@evs-broadcast/node-asn1:
   languageName: node
   linkType: hard
 
-"i18next@npm:^26.3.6, i18next@npm:^26.7.1":
+"i18next@npm:^26.7.1":
   version: 26.7.2
   resolution: "i18next@npm:26.7.2"
   peerDependencies:
@@ -19842,6 +19842,18 @@ asn1@evs-broadcast/node-asn1:
     typescript:
       optional: true
   checksum: 10/43bc0c79b4590108c81887dcf0cf583107bf6052fb7d658281fdabb5a8e7304a1869031acab7dd3cfeb267bb445dfa6f967643a39098666fcfdfcb1d9a494b82
+  languageName: node
+  linkType: hard
+
+"i18next@npm:^27.0.0":
+  version: 27.2.10
+  resolution: "i18next@npm:27.2.10"
+  peerDependencies:
+    typescript: ^5 || ^6 || ^7
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10/7681994a1ff901b3ee6aed9eaf29440f177813a1b17c43b5ec95f55cd7bfad03a9345dbfdd12f1ed3cac84e9c6dfaccee8c3c10041f0e1a9fd2970add1016d98
   languageName: node
   linkType: hard
 
