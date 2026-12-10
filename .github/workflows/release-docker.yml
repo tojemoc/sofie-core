@@ -14,7 +14,8 @@ permissions:
 jobs:
   verify:
     name: Verify release should continue
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on:
+      group: sofie
     timeout-minutes: 5
     outputs:
       continue: ${{ steps.verify_branch.outputs.continue }}
@@ -47,7 +48,8 @@ jobs:
 
   build-server-core:
     name: Build and push server-core
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on:
+      group: sofie
     timeout-minutes: 30
     needs: verify
     if: needs.verify.outputs.continue == 'true'
@@ -146,7 +148,8 @@ jobs:
 
   build-gateways:
     name: Build and push ${{ matrix.gateway-name }}
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on:
+      group: sofie
     timeout-minutes: 30
     needs: verify
     if: needs.verify.outputs.continue == 'true'
@@ -228,7 +231,8 @@ jobs:
 
   release:
     name: Create GitHub Release
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on:
+      group: sofie
     timeout-minutes: 5
     needs:
       - verify
