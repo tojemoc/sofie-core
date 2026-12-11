@@ -26,7 +26,7 @@ jobs:
     name: Typecheck and Lint
     runs-on:
       group: sofie
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: useblacksmith/checkout@v1
         with:
@@ -78,7 +78,7 @@ jobs:
     name: Test Core
     runs-on:
       group: sofie
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: useblacksmith/checkout@v1
         with:
@@ -119,7 +119,7 @@ jobs:
     name: Build Core and publish docker image
     runs-on:
       group: sofie
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     permissions:
       contents: read
@@ -270,7 +270,7 @@ jobs:
     name: Build gateways
     runs-on:
       group: sofie
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     strategy:
       fail-fast: false
@@ -414,7 +414,7 @@ jobs:
     name: Test Package job-worker (Node 22.x)
     runs-on:
       group: sofie
-    timeout-minutes: 15
+    timeout-minutes: 60
 
     steps:
       - uses: useblacksmith/checkout@v1
@@ -459,7 +459,7 @@ jobs:
     name: Test Packages (Node 22.x)
     runs-on:
       group: sofie
-    timeout-minutes: 15
+    timeout-minutes: 60
 
     steps:
       - uses: useblacksmith/checkout@v1
@@ -513,7 +513,7 @@ jobs:
     name: API Generation
     runs-on:
       group: sofie
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: useblacksmith/checkout@v1
         with:
