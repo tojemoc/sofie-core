@@ -54,7 +54,7 @@
 		"@babel/plugin-transform-modules-commonjs": "^8.0.0",
 		"@eslint/compat": "^2.1.1",
 		"@sofie-automation/code-standard-preset": "^4.0.0",
-		"@types/amqplib": "0.10.8",
+		"@types/amqplib": "2.2.1",
 		"@types/debug": "^4.1.13",
 		"@types/ejson": "^2.2.2",
 		"@types/jest": "^30.0.0",
