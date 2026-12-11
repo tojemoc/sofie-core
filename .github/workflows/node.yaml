@@ -24,8 +24,9 @@ concurrency:
 jobs:
   lint:
     name: Typecheck and Lint
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
     steps:
       - uses: useblacksmith/checkout@v1
         with:
@@ -75,8 +76,9 @@ jobs:
 
   test-core:
     name: Test Core
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 30
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
     steps:
       - uses: useblacksmith/checkout@v1
         with:
@@ -115,8 +117,9 @@ jobs:
   build-core:
     # TODO - should this be dependant on tests or something passing if we are on a tag?
     name: Build Core and publish docker image
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 30
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
 
     permissions:
       contents: read
@@ -265,8 +268,9 @@ jobs:
   build-gateways:
     # TODO - should this be dependant on tests or something passing if we are on a tag?
     name: Build gateways
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 30
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
 
     strategy:
       fail-fast: false
@@ -408,8 +412,9 @@ jobs:
   test-package-job-worker:
     # Split out: its test suite is heavier than all others combined
     name: Test Package job-worker (Node 22.x)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
 
     steps:
       - uses: useblacksmith/checkout@v1
@@ -452,8 +457,9 @@ jobs:
     # One install+build covers all packages; the test suites themselves are
     # seconds each, so running them as separate jobs paid the install tax 11x
     name: Test Packages (Node 22.x)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
 
     steps:
       - uses: useblacksmith/checkout@v1
@@ -505,8 +511,9 @@ jobs:
   api-generation:
     # Merged: AsyncAPI + OpenAPI generation shared one yarn install each before
     name: API Generation
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    timeout-minutes: 15
+    runs-on:
+      group: sofie
+    timeout-minutes: 60
     steps:
       - uses: useblacksmith/checkout@v1
         with:

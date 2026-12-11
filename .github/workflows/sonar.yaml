@@ -16,7 +16,8 @@ name: SonarCloud analysis
 jobs:
   sonarqube:
     name: SonarQube
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on:
+      group: sofie
     if: ${{ github.repository_owner == 'Sofie-Automation' && !github.event.pull_request.head.repo.fork }}
     timeout-minutes: 15
 
